@@ -335,7 +335,7 @@ export default function Contact() {
             </h2>
 
             <div
-              className={`mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#141418] px-3 py-1.5 shadow-lg transition-all duration-300 ${
+              className={`mt-7 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-[#141418] px-3 py-1.5 shadow-lg transition-[opacity,transform] duration-150 ${
                 stage >= 2
                   ? "translate-y-0 opacity-100"
                   : "translate-y-2 opacity-0"
@@ -354,7 +354,7 @@ export default function Contact() {
             </div>
 
             <Flex
-              className={`mt-6 flex-wrap items-center gap-3 transition-all duration-300 ${
+              className={`mt-6 flex-wrap items-center gap-3 transition-[opacity,transform] duration-150 ${
                 stage >= 5
                   ? "translate-y-0 opacity-100"
                   : "translate-y-2 opacity-0"

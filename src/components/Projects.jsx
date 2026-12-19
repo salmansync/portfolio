@@ -31,7 +31,9 @@ function ProjectCard({ project, onImageError, brokenImages }) {
             ref={imgRef}
             src={project.image}
             alt={project.title}
-            loading="lazy"
+            width={820}
+            height={512}
+            decoding="async"
             onError={() => onImageError(project.id)}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
@@ -57,7 +59,7 @@ function ProjectCard({ project, onImageError, brokenImages }) {
         <span
           data-live={project.status === "Live" ? "true" : "false"}
           data-status={project.status.toLowerCase()}
-          className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-zinc-900 shadow backdrop-blur-md"
+          className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-900 shadow"
         >
           <span
             data-live-dot={project.status === "Live" ? "true" : undefined}
@@ -135,6 +137,17 @@ export default function Projects() {
   const [showAllModal, setShowAllModal] = useState(false);
   const [activeTech, setActiveTech] = useState("all");
   const [brokenImages, setBrokenImages] = useState({});
+  const modalOverlayRef = useRef(null);
+
+  const openModal = useCallback(() => {
+    setShowAllModal(true);
+    if (modalOverlayRef.current) modalOverlayRef.current.scrollTop = 0;
+  }, []);
+
+  const closeModal = useCallback(() => {
+    if (modalOverlayRef.current) modalOverlayRef.current.scrollTop = 0;
+    setShowAllModal(false);
+  }, []);
 
   const featuredList = useMemo(() => {
     const featured = PROJECTS.filter((p) => p.featured !== false);
@@ -162,6 +175,7 @@ export default function Projects() {
     if (!showAllModal) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    if (modalOverlayRef.current) modalOverlayRef.current.scrollTop = 0;
     return () => {
       document.body.style.overflow = prevOverflow;
     };
@@ -198,8 +212,8 @@ export default function Projects() {
             </span>
             <button
               type="button"
-              onClick={() => setShowAllModal(true)}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#141418] px-4 py-2 font-mono text-xs font-medium text-zinc-100 transition hover:border-red-500/60 hover:bg-red-500/10 hover:text-white"
+              onClick={openModal}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-[#141418] px-4 py-2 font-mono text-xs font-medium text-zinc-100 transition-[color,background-color,border-color,opacity,transform] duration-150 hover:border-red-500/60 hover:bg-red-500/10 hover:text-white"
             >
               <span>View more</span>
               <span className="text-red-400">+</span>
@@ -242,8 +256,8 @@ export default function Projects() {
           </Flex>
           <button
             type="button"
-            onClick={() => setShowAllModal(true)}
-            className="cursor-pointer text-zinc-400 underline-offset-4 hover:text-red-400 hover:underline"
+            onClick={openModal}
+            className="cursor-pointer text-zinc-400 underline-offset-4 transition-[color,background-color,border-color,opacity,transform] duration-150 hover:text-red-400 hover:underline"
           >
             Browse all {PROJECTS.length} builds →
           </button>
@@ -253,8 +267,9 @@ export default function Projects() {
       {/* View More Modal — no slider/scrollbar */}
       {showAllModal && (
         <div
+          ref={modalOverlayRef}
           className="no-scrollbar fixed inset-0 z-50 overflow-y-auto bg-black/85 p-4 backdrop-blur-sm sm:p-8"
-          onClick={() => setShowAllModal(false)}
+          onClick={closeModal}
         >
           <div
             className="mx-auto w-full max-w-5xl rounded-2xl border border-white/15 bg-[#0e0e12] p-6 shadow-2xl"
@@ -271,8 +286,8 @@ export default function Projects() {
               </div>
               <button
                 type="button"
-                onClick={() => setShowAllModal(false)}
-                className="cursor-pointer rounded-lg border border-white/15 px-3 py-1.5 font-mono text-xs text-zinc-300 hover:border-red-500/60 hover:text-white"
+                onClick={closeModal}
+                className="cursor-pointer rounded-lg border border-white/15 px-3 py-1.5 font-mono text-xs text-zinc-300 transition-[color,background-color,border-color,opacity,transform] duration-150 hover:border-red-500/60 hover:text-white"
               >
                 Close ✕
               </button>
@@ -288,7 +303,7 @@ export default function Projects() {
                     key={key}
                     type="button"
                     onClick={() => setActiveTech(key)}
-                    className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-xs transition ${
+                    className={`cursor-pointer rounded-full border px-3 py-1 font-mono text-xs transition-[color,background-color,border-color,opacity,transform] duration-150 ${
                       active
                         ? "border-red-500 bg-red-500/15 text-red-300"
                         : "border-white/10 bg-white/[0.03] text-zinc-400 hover:border-white/25 hover:text-white"
@@ -300,7 +315,7 @@ export default function Projects() {
               })}
             </Flex>
 
-            <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="mt-6 grid grid-cols-1 gap-5 [overflow-anchor:none] md:grid-cols-2">
               {filteredModalProjects.map((project) => (
                 <ProjectCard
                   key={`modal-${project.id}`}

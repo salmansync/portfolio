@@ -42,8 +42,8 @@ export default function AboutSection() {
   const maskStyle =
     dissolveArmed && pointer.active
       ? {
-          WebkitMaskImage: `radial-gradient(circle 92px at ${pointer.x}% ${pointer.y}%, transparent 0%, transparent 48%, rgba(0,0,0,0.65) 74%, #000 100%)`,
-          maskImage: `radial-gradient(circle 92px at ${pointer.x}% ${pointer.y}%, transparent 0%, transparent 48%, rgba(0,0,0,0.65) 74%, #000 100%)`,
+          WebkitMaskImage: `radial-gradient(circle 155px at ${pointer.x}% ${pointer.y}%, transparent 0%, transparent 48%, rgba(0,0,0,0.65) 74%, #000 100%)`,
+          maskImage: `radial-gradient(circle 155px at ${pointer.x}% ${pointer.y}%, transparent 0%, transparent 48%, rgba(0,0,0,0.65) 74%, #000 100%)`,
         }
       : undefined;
 
@@ -52,7 +52,7 @@ export default function AboutSection() {
   return (
     <section
       id="about"
-      className="grid-bg relative min-h-[calc(100vh-4rem)] w-full overflow-hidden border-t border-white/10 bg-[#09090b] py-20 text-[#f4f4f5]"
+      className="grid-bg relative min-h-[calc(100vh-4rem)] w-full overflow-hidden [overflow-anchor:none] border-t border-white/10 bg-[#09090b] py-20 text-[#f4f4f5]"
     >
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80" />
 
@@ -94,6 +94,7 @@ export default function AboutSection() {
                   ref={secondaryImgRef}
                   src={ABOUT_PROFILE.secondaryImage}
                   alt="Md. Salman Farsi alternate view"
+                  decoding="async"
                   onError={() => setSecondaryBroken(true)}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -122,6 +123,7 @@ export default function AboutSection() {
                     ref={primaryImgRef}
                     src={ABOUT_PROFILE.primaryImage}
                     alt="Md. Salman Farsi"
+                    decoding="async"
                     onError={() => setPrimaryBroken(true)}
                     className="h-full w-full object-cover"
                   />
@@ -148,13 +150,13 @@ export default function AboutSection() {
                 <div
                   data-dissolve-ring="true"
                   aria-hidden="true"
-                  className="pointer-events-none absolute z-20 h-[184px] w-[184px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-red-400/70"
+                  className="pointer-events-none absolute z-20 h-[310px] w-[310px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-red-400/70"
                   style={{ left: `${pointer.x}%`, top: `${pointer.y}%` }}
                 />
               )}
 
               {/* Status badge */}
-              <div className="pointer-events-none absolute right-3 bottom-3 left-3 z-20 flex items-center justify-between rounded-xl border border-white/15 bg-black/75 px-3 py-2 font-mono text-[11px] backdrop-blur-md">
+              <div className="pointer-events-none absolute right-3 bottom-3 left-3 z-20 flex items-center justify-between rounded-xl border border-white/15 bg-black/80 px-3 py-2 font-mono text-[11px]">
                 <Flex className="items-center gap-2">
                   <span
                     className={`h-2 w-2 rounded-full ${

@@ -491,7 +491,7 @@ export default function Hero() {
                       alt={heroData.badge.name}
                       onLoad={() => setImgReady(true)}
                       onError={() => setImgFailed(true)}
-                      className={`h-full w-full object-cover object-top transition-all duration-1000 ease-out ${
+                      className={`h-full w-full object-cover object-top transition-[opacity,transform,filter] duration-700 ease-out ${
                         showPhoto
                           ? isHovered
                             ? "scale-105 opacity-100 blur-0 grayscale-0"
@@ -501,7 +501,7 @@ export default function Hero() {
                     />
                   ) : (
                     <div
-                      className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-zinc-800/80 to-zinc-950 text-zinc-300 transition-all duration-700 ${
+                      className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-b from-zinc-800/80 to-zinc-950 text-zinc-300 transition-[opacity,transform] duration-500 ${
                         showPhoto ? "scale-100 opacity-100" : "scale-95 opacity-0"
                       }`}
                     >
@@ -525,7 +525,7 @@ export default function Hero() {
                         <div className="h-1.5 w-full overflow-hidden rounded-full bg-red-950">
                           <div
                             style={{ width: `${uploadProgress}%` }}
-                            className="h-full rounded-full bg-red-500 transition-all duration-200"
+                            className="h-full rounded-full bg-red-500 transition-[width] duration-150"
                           />
                         </div>
                       </div>
@@ -554,7 +554,7 @@ export default function Hero() {
           <div className="lg:col-span-7">
             <div
               ref={roleRef}
-              className={`mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs text-zinc-300 transition-all duration-500 ease-out ${
+              className={`mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs text-zinc-300 transition-[opacity,transform] duration-300 ease-out ${
                 showRole ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
               }`}
             >
@@ -567,7 +567,7 @@ export default function Hero() {
 
             <h1
               ref={headingRef}
-              className={`hero-display whitespace-nowrap text-3xl leading-[0.98] transition-all duration-700 ease-out sm:text-5xl md:text-6xl xl:text-[4.15rem] ${
+              className={`hero-display whitespace-nowrap text-3xl leading-[0.98] transition-[opacity,transform] duration-500 ease-out sm:text-5xl md:text-6xl xl:text-[4.15rem] ${
                 showHeading
                   ? "translate-y-0 opacity-100"
                   : "translate-y-3 opacity-0"
@@ -621,7 +621,7 @@ export default function Hero() {
             <Flex className="mt-5 min-h-[2.25rem] flex-wrap items-center gap-3">
               <span
                 data-location-pill="true"
-                className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-xs text-zinc-200 transition-all duration-500 ease-out ${
+                className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-xs text-zinc-200 transition-[opacity,transform] duration-300 ease-out ${
                   showLocation ? "scale-100 opacity-100" : "scale-95 opacity-0"
                 }`}
               >
@@ -633,7 +633,7 @@ export default function Hero() {
               </span>
 
               <span
-                className={`rounded-md border border-dashed px-3 py-1 font-mono text-xs transition-all duration-500 ease-out ${
+                className={`rounded-md border border-dashed px-3 py-1 font-mono text-xs transition-[color,background-color,border-color,opacity] duration-300 ease-out ${
                   showTagline
                     ? "border-red-400/80 bg-red-500/10 text-red-300 opacity-100"
                     : "border-white/10 text-transparent opacity-0"
@@ -681,7 +681,7 @@ export default function Hero() {
                     )}
 
                     <div
-                      className={`transition-all duration-500 ease-out ${
+                      className={`transition-[opacity,transform] duration-150 ease-out ${
                         isFilled
                           ? "translate-y-0 scale-100 opacity-100"
                           : "pointer-events-none translate-y-1.5 scale-95 opacity-0"

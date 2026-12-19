@@ -265,48 +265,48 @@ html.light #contact [data-email-cta="true"]:hover [data-email-circle="true"] svg
   fill: none !important;
   stroke: #09090b !important;
 }
-/* Contact NEW-MESSAGE.EML form: dark charcoal/obsidian (#121216) matching light theme */
+/* Contact NEW-MESSAGE.EML form: warm paper (#f6f4ec) with dark ink (#09090b) */
 html.light #contact form[data-contact-form="true"] {
-  background: #121216 !important;
-  color: #f4f4f5 !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 28px rgba(255, 255, 255, 0.14) !important;
+  background: #f6f4ec !important;
+  color: #09090b !important;
+  border: 1.5px solid rgba(9, 9, 11, 0.2) !important;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.12) !important;
 }
 html.light #contact form[data-contact-form="true"] > div:first-child {
-  background-color: #18181b !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
-  color: #a1a1aa !important;
+  background-color: #ece9df !important;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.12) !important;
+  color: #52525b !important;
 }
 html.light #contact form[data-contact-form="true"] > div:first-child span {
-  color: #a1a1aa !important;
+  color: #52525b !important;
 }
 html.light #contact form[data-contact-form="true"] input,
 html.light #contact form[data-contact-form="true"] textarea,
 html.light #contact form[data-contact-form="true"] p,
 html.light #contact form[data-contact-form="true"] span {
-  color: #f4f4f5 !important;
+  color: #09090b !important;
 }
 html.light #contact form[data-contact-form="true"] label,
 html.light #contact form[data-contact-form="true"] .text-zinc-500 {
-  color: #a1a1aa !important;
+  color: #52525b !important;
 }
 html.light #contact form[data-contact-form="true"] input::placeholder,
 html.light #contact form[data-contact-form="true"] textarea::placeholder {
-  color: #a1a1aa !important;
+  color: #71717a !important;
 }
 html.light #contact form[data-contact-form="true"] button[type="submit"] {
-  background-color: #ffffff !important;
-  color: #09090b !important;
-  border: 1.5px solid #ffffff !important;
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.22) !important;
+  background-color: #09090b !important;
+  color: #f6f4ec !important;
+  border: 1.5px solid #09090b !important;
+  box-shadow: none !important;
 }
 html.light #contact form[data-contact-form="true"] button[type="submit"] span,
 html.light #contact form[data-contact-form="true"] button[type="submit"] svg {
-  color: #09090b !important;
-  stroke: #09090b !important;
+  color: #f6f4ec !important;
+  stroke: #f6f4ec !important;
 }
 html.light #contact form[data-contact-form="true"] button[type="submit"] span:last-child {
-  background-color: rgba(9, 9, 11, 0.12) !important;
+  background-color: rgba(246, 244, 236, 0.16) !important;
 }
 `;
 

@@ -5,6 +5,14 @@
   --font-display: var(--font-display), var(--font-sans), sans-serif;
 }
 
+@layer base {
+  a,
+  button,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+}
+
 /* Dark base tokens (light overrides are synced via src/lib/themeSync.ts) */
 :root {
   --bg-canvas: #09090b;

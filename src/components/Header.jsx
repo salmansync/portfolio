@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -56,11 +56,21 @@ export default function Header() {
     return () => observer.disconnect();
   }, [pathname]);
 
+  const handleNavSelect = useCallback((sectionId) => {
+    setActiveId(sectionId);
+    setMobileOpenPath(null);
+  }, []);
+
+  const handleToggleMobile = useCallback(() => {
+    setMobileOpenPath((prev) => (prev === pathname ? null : pathname));
+  }, [pathname]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-[var(--bg-header)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
+          prefetch
           data-logo="true"
           aria-label="SALMANSYNC Home"
           className="batman-btn shrink-0"
@@ -79,8 +89,9 @@ export default function Header() {
               <Link
                 key={item.label}
                 href={item.href}
-                onClick={() => setActiveId(item.sectionId)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition lg:text-sm ${
+                prefetch
+                onClick={() => handleNavSelect(item.sectionId)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-[color,background-color,border-color,opacity,transform] duration-150 lg:text-sm ${
                   isActive
                     ? "border border-white/20 bg-white/[0.08] text-white"
                     : "border border-transparent text-zinc-400 hover:border-white/10 hover:bg-white/[0.04] hover:text-zinc-100"
@@ -110,10 +121,8 @@ export default function Header() {
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            onClick={() =>
-              setMobileOpenPath((prev) => (prev === pathname ? null : pathname))
-            }
-            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-zinc-200 transition hover:border-white/30 hover:text-white md:hidden"
+            onClick={handleToggleMobile}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-zinc-200 transition-[color,background-color,border-color,opacity,transform] duration-150 hover:border-white/30 hover:text-white md:hidden"
           >
             {mobileOpen ? "✕" : "☰"}
           </button>
@@ -133,11 +142,9 @@ export default function Header() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  onClick={() => {
-                    setActiveId(item.sectionId);
-                    setMobileOpenPath(null);
-                  }}
-                  className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
+                  prefetch
+                  onClick={() => handleNavSelect(item.sectionId)}
+                  className={`rounded-lg px-3 py-2 text-sm font-medium transition-[color,background-color,border-color,opacity,transform] duration-150 ${
                     isActive
                       ? "border border-white/20 bg-white/[0.08] text-white"
                       : "border border-transparent text-zinc-400 hover:border-white/10 hover:bg-white/[0.04] hover:text-zinc-100"

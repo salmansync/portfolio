@@ -18,7 +18,7 @@ export function Button({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition ${styles} ${className}`}
+        className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[color,background-color,border-color,opacity,transform] duration-150 ${styles} ${className}`}
       >
         {children}
       </a>
@@ -28,7 +28,8 @@ export function Button({
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition ${styles} ${className}`}
+      prefetch
+      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-[color,background-color,border-color,opacity,transform] duration-150 ${styles} ${className}`}
     >
       {children}
     </Link>

@@ -51,8 +51,8 @@ export const PROJECTS = [
       'IoT smart RFID library management system pairing an ESP32 + RC522 reader with a React dashboard and Node.js API.',
     image: '/projects/librasync.png',
     builtWith: ['esp32', 'react', 'node', 'tailwind'],
-    liveUrl: 'https://salmansync.netlify.app',
-    repoUrl: 'https://github.com/salmansync',
+    liveUrl: 'https://full-stack-app-orcin.vercel.app',
+    repoUrl: 'https://github.com/NH-Bappy/full-stack-app',
     featured: true,
   },
   {
@@ -63,8 +63,8 @@ export const PROJECTS = [
       'Full-stack market price tracker built during MERN/full-stack training with responsive mobile-first layouts.',
     image: '/projects/bazar-dor.png',
     builtWith: ['react', 'node', 'mongodb', 'tailwind'],
-    liveUrl: 'https://salmansync.netlify.app',
-    repoUrl: 'https://github.com/salmansync',
+    liveUrl: 'https://bazar-dor-ochre-three.vercel.app',
+    repoUrl: 'https://github.com/salmansync/bazar-dor',
     featured: true,
   },
   {
@@ -75,8 +75,8 @@ export const PROJECTS = [
       'Bilingual (EN/BN) agency landing experience with custom magnetic cursor, serverless sheets backend, and UI motion.',
     image: '/projects/nextgen.png',
     builtWith: ['nextjs', 'react', 'tailwind', 'figma'],
-    liveUrl: 'https://salmansync.netlify.app',
-    repoUrl: 'https://github.com/salmansync',
+    liveUrl: 'https://salmansync.github.io/NextGenAgency/',
+    repoUrl: 'https://github.com/salmansync/NextGenAgency',
     featured: true,
   },
   {
@@ -86,9 +86,19 @@ export const PROJECTS = [
     summary:
       'Android scientific calculator built with Kotlin, Jetpack Compose (Material 3), MVVM, and Mozilla Rhino.',
     image: '/projects/calculator.png',
-    builtWith: ['kotlin', 'figma'],
-    liveUrl: 'https://github.com/salmansync/Calculator_project',
+    builtWith: ['kotlin'],
     repoUrl: 'https://github.com/salmansync/Calculator_project',
+    featured: true,
+  },
+  {
+    id: 'calculator-project',
+    title: 'Calculator_project',
+    status: 'Shipped',
+    summary:
+      'Android scientific calculator built with Kotlin, Jetpack Compose (Material 3), MVVM, and Mozilla Rhino.',
+    image: '/projects/calculator-python.png',
+    builtWith: ['Python'],
+    repoUrl: 'https://github.com/salmansync/CustomTkinter_Calculator_All',
     featured: true,
   },
   {
@@ -99,8 +109,19 @@ export const PROJECTS = [
       'Editorial dark-grid portfolio featuring lanyard ID spring physics, multi-cursor choreography, and custom SVG masks.',
     image: '/projects/portfolio.png',
     builtWith: ['nextjs', 'react', 'tailwind'],
-    liveUrl: 'https://salmansync.netlify.app',
-    repoUrl: 'https://github.com/salmansync',
+    repoUrl: 'https://github.com/salmansync/portfolio',
+    featured: true,
+  },
+  {
+    id: 'portfolio-v1',
+    title: 'Protfolio-Complete',
+    status: 'Live',
+    summary:
+      'A highly interactive, responsive, and visually engaging personal portfolio website built with HTML, CSS, JavaScript, and Three.js.',
+    image: '/projects/portfolio-v1.png',
+    builtWith: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
+    liveUrl: 'https://salmansync.netlify.app/',
+    repoUrl: 'https://github.com/salmansync/Protfolio-Complete',
     featured: true,
   },
 ];
