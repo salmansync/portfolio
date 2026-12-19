@@ -140,41 +140,42 @@ export const CERTIFICATES = [
   },
 ];
 
-// Moments in My Life gallery (drop photos in public/gallery/ later)
+// Moments in My Life gallery (matched to your public/gallery/ filenames)
 export const LIFE_GALLERY = [
   {
-    id: 'ggai-capstone',
-    tag: 'Campus · GGAI',
-    title: 'LibraSync Capstone & 8th Sem',
+    id: 'scout-duty',
+    tag: 'Scouting · ASPAL',
+    title: 'Scout Duty',
     caption:
-      'ESP32 RFID hardware builds, lab sessions, and batchmates in Dhaka.',
+      'Leadership and field duty memories carried into daily routines and bench work.',
+    date: '2020',
+    image: '/gallery/scout-duty.jpg',
+  },
+  {
+    id: 'smart-weather-project',
+    tag: 'Project · IoT',
+    title: 'Smart Weather Project',
+    caption:
+      'ESP32 RFID hardware builds, lab sessions, and LibraSync capstone prep in Dhaka.',
     date: '2026',
-    image: '/gallery/ggai-capstone.jpg',
+    image: '/gallery/smart-weather-project.jpg',
   },
   {
-    id: 'creative-it-batch',
-    tag: 'Attachment · IAW-2601',
-    title: 'Creative IT Dhanmondi',
-    caption: 'Afternoon React & UI design classes at Campus-1 + farewell prep.',
-    date: 'Dec 2026',
-    image: '/gallery/creative-it-batch.jpg',
-  },
-  {
-    id: 'sunixzo-bench',
-    tag: 'Hardware · Sunixzo',
-    title: 'Thermal & Bench Diagnostics',
+    id: 'certificate-of-excellence',
+    tag: 'Honor · GGAI',
+    title: 'Certificate of Excellence',
     caption:
-      'Predator Helios Neo 16 fan care, IEM audio testing, and review shoots.',
+      'Academic milestone at Graphic Arts Institute alongside Creative IT batch work.',
     date: '2026',
-    image: '/gallery/sunixzo-bench.jpg',
+    image: '/gallery/certificate-of-excellence.jpg',
   },
   {
-    id: 'dhaka-commute',
-    tag: 'Dhaka · Routine',
-    title: 'Azimpur → Gazipur Transition',
+    id: 'gai-22-23',
+    tag: 'Campus · 2022–23',
+    title: 'GAI Session 2022–23',
     caption:
-      'Bicycle commutes, Rapid Pass Metro rides, and DUET prep milestones.',
+      'Azimpur to Dhaka/Gazipur commutes, diploma milestones, and batch memories.',
     date: '2026–2027',
-    image: '/gallery/dhaka-commute.jpg',
+    image: '/gallery/gai-22-23.jpg.jpeg',
   },
 ];
