@@ -1,18 +1,34 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Flex } from "@/components/common/Flex";
 import { PROJECTS, TECH_REGISTRY } from "@/data/projectsData";
 
 function ProjectCard({ project, onImageError, brokenImages }) {
   const hasImage = Boolean(project.image) && !brokenImages[project.id];
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      const img = imgRef.current;
+      if (img && img.complete && img.naturalWidth === 0) {
+        onImageError(project.id);
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [onImageError, project.id]);
 
   return (
-    <article className="group flex w-[330px] shrink-0 flex-col overflow-hidden rounded-2xl border border-white/12 bg-[#121216] shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-colors duration-300 hover:border-red-500/50 sm:w-[410px]">
-      <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#0c0c10]">
+    <article
+      data-card="true"
+      className="group flex h-auto w-[330px] shrink-0 flex-col rounded-2xl border border-white/12 bg-[#121216] shadow-[0_20px_50px_rgba(0,0,0,0.65)] transition-colors duration-300 hover:border-red-500/50 sm:w-[410px]"
+    >
+      <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-t-2xl border-b border-white/10 bg-[#0c0c10]">
         {hasImage ? (
+          /* Asset: project.image -> public/projects/<name>.png | Usage: Project showcase card preview screenshot */
           <img
+            ref={imgRef}
             src={project.image}
             alt={project.title}
             loading="lazy"
@@ -20,7 +36,7 @@ function ProjectCard({ project, onImageError, brokenImages }) {
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="grid-bg flex h-full w-full flex-col justify-between p-5">
+          <div className="grid-bg flex h-full w-full flex-col justify-between p-5 pt-12">
             <div className="flex items-center justify-between">
               <span className="rounded border border-white/10 bg-black/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
                 Preview Slot
@@ -38,8 +54,14 @@ function ProjectCard({ project, onImageError, brokenImages }) {
           </div>
         )}
 
-        <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-zinc-900 shadow">
+        <span
+          data-live={project.status === "Live" ? "true" : "false"}
+          data-status={project.status.toLowerCase()}
+          className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-zinc-900 shadow backdrop-blur-md"
+        >
           <span
+            data-live-dot={project.status === "Live" ? "true" : undefined}
+            data-status-dot={project.status.toLowerCase()}
             className={`h-1.5 w-1.5 rounded-full ${
               project.status === "Live" ? "bg-emerald-500" : "bg-red-500"
             }`}
@@ -48,7 +70,7 @@ function ProjectCard({ project, onImageError, brokenImages }) {
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col justify-between p-5">
+      <div className="flex flex-1 flex-col justify-between gap-5 p-5">
         <div>
           <Flex className="items-center justify-between gap-3">
             <h3 className="text-lg font-semibold tracking-tight text-white">
@@ -59,7 +81,7 @@ function ProjectCard({ project, onImageError, brokenImages }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Open ${project.title}`}
-              className="flex h-7 w-7 items-center justify-center rounded-full border border-white/10 text-xs text-zinc-400 transition hover:border-red-500/60 hover:text-red-400"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/10 text-xs text-zinc-400 transition hover:border-red-500/60 hover:text-red-400"
             >
               ↗
             </a>
@@ -70,7 +92,7 @@ function ProjectCard({ project, onImageError, brokenImages }) {
           </p>
         </div>
 
-        <div className="mt-5 border-t border-white/[0.07] pt-3.5">
+        <div className="shrink-0 border-t border-white/[0.07] pt-3.5">
           <p className="mb-2.5 font-mono text-[11px] text-zinc-500">Built with</p>
           <Flex className="flex-wrap items-center justify-between gap-2">
             <Flex className="flex-wrap items-center gap-1.5">
@@ -97,7 +119,7 @@ function ProjectCard({ project, onImageError, brokenImages }) {
               href={project.liveUrl || project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-xs font-medium text-zinc-300 transition hover:text-red-400"
+              className="shrink-0 whitespace-nowrap font-mono text-xs font-medium text-zinc-300 transition hover:text-red-400"
             >
               Open →
             </a>
@@ -145,9 +167,9 @@ export default function Projects() {
     };
   }, [showAllModal]);
 
-  const handleImageError = (id) => {
-    setBrokenImages((prev) => ({ ...prev, [id]: true }));
-  };
+  const handleImageError = useCallback((id) => {
+    setBrokenImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  }, []);
 
   const formattedCount = String(PROJECTS.length).padStart(2, "0");
   const paused = isHovered || showAllModal;
@@ -188,7 +210,7 @@ export default function Projects() {
 
       {/* Auto-scrolling marquee (pauses on hover) */}
       <div
-        className="relative z-10 mt-10 overflow-hidden"
+        className="relative z-10 mt-4 overflow-x-clip overflow-y-visible py-6"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >

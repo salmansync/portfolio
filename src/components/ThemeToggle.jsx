@@ -18,7 +18,7 @@ export default function ThemeToggle({ className = "" }) {
         aria-hidden="true"
         className="h-2 w-2 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent-glow)]"
       />
-      <span>{isLight ? "Forest Light" : "Dark"}</span>
+      <span>{isLight ? "Light" : "Dark"}</span>
       <span aria-hidden="true" className="text-xs leading-none">
         {isLight ? "☾" : "☀"}
       </span>

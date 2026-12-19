@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Flex } from "@/components/common/Flex";
 
 const GREETING_TEXT = "Say hi, let's talk UI & React!";
 const EMAIL = "salmansync.now@gmail.com";
 const LINKEDIN_URL = "https://www.linkedin.com/in/salmansync/";
+const COPYRIGHT_YEAR = 2026;
 
 const FULL_SUBJECT = "let's build something";
 const FULL_MESSAGE =
@@ -39,7 +40,7 @@ export default function Contact() {
     timersRef.current = [];
   };
 
-  const runEntranceOnce = () => {
+  const runEntranceOnce = useCallback(() => {
     clearTimers();
     setStage(0);
     setTypedGreeting("");
@@ -79,7 +80,7 @@ export default function Contact() {
       if (m < FULL_MESSAGE.length) at(typeMessage, 14);
     };
     at(typeMessage, 1560);
-  };
+  }, []);
 
   // 1. Play once when scrolling into #contact
   useEffect(() => {
@@ -104,7 +105,7 @@ export default function Contact() {
       observer.disconnect();
       clearTimers();
     };
-  }, []);
+  }, [runEntranceOnce]);
 
   // 2. Replay once when clicking Contact nav link or navigating to #contact
   useEffect(() => {
@@ -142,7 +143,7 @@ export default function Contact() {
       document.removeEventListener("click", handleDocClick);
       window.removeEventListener("hashchange", handleHashChange);
     };
-  }, []);
+  }, [runEntranceOnce]);
 
   // 3. Smooth perimeter-tracing AI mouse loop around "build"
   useEffect(() => {
@@ -245,7 +246,10 @@ export default function Contact() {
           {/* Left Column */}
           <div className="lg:col-span-5">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+              <span
+                data-pill-dot="true"
+                className="h-1.5 w-1.5 rounded-full bg-red-500"
+              />
               04 · Contact
             </div>
 
@@ -265,7 +269,7 @@ export default function Contact() {
                     width="137"
                     height="49"
                     rx="4"
-                    stroke="#ef4444"
+                    stroke="var(--svg-accent)"
                     strokeWidth="2.2"
                     strokeDasharray={perimeter}
                     strokeDashoffset={buildDashOffset}
@@ -274,10 +278,22 @@ export default function Contact() {
 
                 {aiBoxProgress > 0.15 && (
                   <>
-                    <span className="pointer-events-none absolute -top-1 -left-1 h-2 w-2 border border-red-400 bg-[#09090b]" />
-                    <span className="pointer-events-none absolute -top-1 -right-1 h-2 w-2 border border-red-400 bg-[#09090b]" />
-                    <span className="pointer-events-none absolute -bottom-1 -left-1 h-2 w-2 border border-red-400 bg-[#09090b]" />
-                    <span className="pointer-events-none absolute -bottom-1 -right-1 h-2 w-2 border border-red-400 bg-[#09090b]" />
+                    <span
+                      data-build-corner="true"
+                      className="pointer-events-none absolute -top-1 -left-1 h-2 w-2 border border-red-400 bg-[#09090b]"
+                    />
+                    <span
+                      data-build-corner="true"
+                      className="pointer-events-none absolute -top-1 -right-1 h-2 w-2 border border-red-400 bg-[#09090b]"
+                    />
+                    <span
+                      data-build-corner="true"
+                      className="pointer-events-none absolute -bottom-1 -left-1 h-2 w-2 border border-red-400 bg-[#09090b]"
+                    />
+                    <span
+                      data-build-corner="true"
+                      className="pointer-events-none absolute -bottom-1 -right-1 h-2 w-2 border border-red-400 bg-[#09090b]"
+                    />
                   </>
                 )}
 
@@ -293,7 +309,13 @@ export default function Contact() {
                     willChange: "transform",
                   }}
                 >
-                  <svg width="16" height="20" viewBox="0 0 20 24" fill="none">
+                  <svg
+                    data-build-cursor="true"
+                    width="16"
+                    height="20"
+                    viewBox="0 0 20 24"
+                    fill="none"
+                  >
                     <path
                       d="M1.5 1.5L18 11.2L10.3 13L14.3 21.5L10.8 23L6.8 14.4L1.5 19.2V1.5Z"
                       fill={aiCursor.clicking ? "#ef4444" : "#ffffff"}
@@ -319,7 +341,10 @@ export default function Contact() {
                   : "translate-y-2 opacity-0"
               }`}
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-red-400/50 bg-red-500/15 font-mono text-[10px] font-bold text-red-300">
+              <span
+                data-avatar="true"
+                className="flex h-6 w-6 items-center justify-center rounded-full border border-red-400/50 bg-red-500/15 font-mono text-[10px] font-bold text-red-300"
+              >
                 S
               </span>
               <span className="font-mono text-xs text-zinc-200">
@@ -336,14 +361,32 @@ export default function Contact() {
               }`}
             >
               <a
+                data-email-cta="true"
                 href={`mailto:${EMAIL}?subject=${encodeURIComponent(
                   subject || FULL_SUBJECT
                 )}`}
                 className="inline-flex items-center gap-2 rounded-full border border-red-500/60 bg-red-500/15 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-red-500"
               >
                 <span>Email me</span>
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/15 text-[11px]">
-                  ↗
+                <span
+                  data-email-circle="true"
+                  className="flex h-5 w-5 items-center justify-center rounded-full border border-white/20 bg-white/15 transition-colors"
+                >
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M3 9L9 3M9 3H4.5M9 3V7.5"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </span>
               </a>
 
@@ -377,7 +420,7 @@ export default function Contact() {
                   width="596"
                   height="356"
                   rx="18"
-                  stroke="#ef4444"
+                  stroke="var(--svg-accent)"
                   strokeWidth="2"
                   strokeDasharray="1950"
                   strokeDashoffset={stage >= 1 ? 0 : 1950}
@@ -389,6 +432,7 @@ export default function Contact() {
               </svg>
 
               <form
+                data-contact-form="true"
                 onSubmit={handleSend}
                 className={`overflow-hidden rounded-2xl border bg-gradient-to-b from-[#1a1a1f] to-[#111115] shadow-[0_28px_70px_rgba(0,0,0,0.85)] transition-colors duration-500 ${
                   stage >= 2 ? "border-red-500/45" : "border-white/10"
@@ -475,7 +519,7 @@ export default function Contact() {
         </div>
 
         <Flex className="mt-16 flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 font-mono text-[11px] text-zinc-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Md. Salman Farsi · Dhaka, BD</p>
+          <p>© {COPYRIGHT_YEAR} Md. Salman Farsi · Dhaka, BD</p>
           <p>
             Built with React &amp; Next.js ·{" "}
             <span className="text-red-400">salmansync</span>

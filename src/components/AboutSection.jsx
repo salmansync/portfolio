@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Flex } from "@/components/common/Flex";
 import { ABOUT_PROFILE } from "@/data/aboutData";
@@ -17,6 +17,19 @@ export default function AboutSection() {
   const [pointer, setPointer] = useState({ x: 50, y: 50, active: false });
   const [primaryBroken, setPrimaryBroken] = useState(false);
   const [secondaryBroken, setSecondaryBroken] = useState(false);
+  const primaryImgRef = useRef(null);
+  const secondaryImgRef = useRef(null);
+
+  // Catch images that already failed before hydration (SSR) so fallback UI always shows
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      const p = primaryImgRef.current;
+      const s = secondaryImgRef.current;
+      if (p && p.complete && p.naturalWidth === 0) setPrimaryBroken(true);
+      if (s && s.complete && s.naturalWidth === 0) setSecondaryBroken(true);
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   const handlePointerMove = (e) => {
     if (!dissolveArmed) return;
@@ -48,6 +61,7 @@ export default function AboutSection() {
           {/* Left Column: Interactive Click-to-Arm + Hover Dissolve Portrait */}
           <div className="lg:col-span-5">
             <div
+              data-dissolve="true"
               role="button"
               tabIndex={0}
               aria-pressed={dissolveArmed}
@@ -75,7 +89,9 @@ export default function AboutSection() {
             >
               {/* Layer 1 (underneath): 2nd image revealed on hover after click */}
               {!secondaryBroken ? (
+                /* Asset: ABOUT_PROFILE.secondaryImage -> public/about/salman-alt.jpg | Usage: Dissolve reveal alternate portrait (underlayer) */
                 <img
+                  ref={secondaryImgRef}
                   src={ABOUT_PROFILE.secondaryImage}
                   alt="Md. Salman Farsi alternate view"
                   onError={() => setSecondaryBroken(true)}
@@ -101,7 +117,9 @@ export default function AboutSection() {
                 className="relative z-10 h-full w-full transition-[opacity] duration-200"
               >
                 {!primaryBroken ? (
+                  /* Asset: ABOUT_PROFILE.primaryImage -> public/about/salman-primary.jpg | Usage: Primary About portrait dissolved radially on hover */
                   <img
+                    ref={primaryImgRef}
                     src={ABOUT_PROFILE.primaryImage}
                     alt="Md. Salman Farsi"
                     onError={() => setPrimaryBroken(true)}
@@ -128,6 +146,7 @@ export default function AboutSection() {
               {/* Subtle dissolve brush ring while armed & hovering */}
               {dissolveArmed && pointer.active && (
                 <div
+                  data-dissolve-ring="true"
                   aria-hidden="true"
                   className="pointer-events-none absolute z-20 h-[184px] w-[184px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-red-400/70"
                   style={{ left: `${pointer.x}%`, top: `${pointer.y}%` }}
@@ -158,7 +177,10 @@ export default function AboutSection() {
           {/* Right Column: Bio + Skills / Experience / Education */}
           <div className="lg:col-span-7">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+              <span
+                data-pill-dot="true"
+                className="h-1.5 w-1.5 rounded-full bg-red-500"
+              />
               {ABOUT_PROFILE.eyebrow}
             </div>
 
@@ -211,7 +233,7 @@ export default function AboutSection() {
                   <h2 className="font-mono text-xs font-semibold tracking-wide text-red-400 sm:text-sm">
                     {entry.group}
                   </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-zinc-200">
+                  <p className="mt-1 whitespace-pre-line text-sm leading-relaxed text-zinc-200">
                     {entry.items}
                   </p>
                 </div>

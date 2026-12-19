@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Container } from "@/components/common/Container";
 import { Flex } from "@/components/common/Flex";
 import {
@@ -39,9 +39,21 @@ function CertificateCard({ item, brokenImages, onImageError, onOpen }) {
   const isLoadingCert = item.status === "loading" && !item.image;
   const hasImage = Boolean(item.image) && !brokenImages[item.id];
   const accent = ACCENT_STYLES[item.accent] ?? ACCENT_STYLES.red;
+  const imgRef = useRef(null);
+
+  useEffect(() => {
+    const rafId = requestAnimationFrame(() => {
+      const img = imgRef.current;
+      if (img && img.complete && img.naturalWidth === 0) {
+        onImageError(item.id);
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, [item.id, onImageError]);
 
   return (
     <article
+      data-card="true"
       role="button"
       tabIndex={0}
       onClick={() => onOpen(item)}
@@ -55,7 +67,9 @@ function CertificateCard({ item, brokenImages, onImageError, onOpen }) {
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-[#0c0c10] p-2.5">
         {hasImage ? (
+          /* Asset: item.image -> public/certificates/<id>.jpg | Usage: Certificate credential card thumbnail */
           <img
+            ref={imgRef}
             src={item.image}
             alt={item.title}
             loading="lazy"
@@ -63,7 +77,7 @@ function CertificateCard({ item, brokenImages, onImageError, onOpen }) {
             className="h-full w-full rounded-lg object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : isLoadingCert ? (
-          <div className="grid-bg flex h-full w-full flex-col justify-between rounded-lg border border-dashed border-amber-400/35 bg-[#111116] p-4">
+          <div className="grid-bg flex h-full w-full flex-col justify-between rounded-lg border border-dashed border-amber-400/35 bg-[#111116] p-4 pt-11">
             <Flex className="items-center justify-between font-mono text-[10px] uppercase tracking-widest text-amber-300/90">
               <Flex className="items-center gap-2">
                 <span className="h-3 w-3 animate-spin rounded-full border-2 border-amber-400/30 border-t-amber-400" />
@@ -83,7 +97,7 @@ function CertificateCard({ item, brokenImages, onImageError, onOpen }) {
             </div>
           </div>
         ) : (
-          <div className="grid-bg flex h-full w-full flex-col justify-between rounded-lg border border-dashed border-white/15 bg-[#101015] p-4">
+          <div className="grid-bg flex h-full w-full flex-col justify-between rounded-lg border border-dashed border-white/15 bg-[#101015] p-4 pt-11">
             <Flex className="items-center justify-between font-mono text-[10px] uppercase tracking-widest text-zinc-400">
               <span>Certificate Slot</span>
               <span className="text-zinc-500">public/certificates/</span>
@@ -165,9 +179,9 @@ export default function WhyMe() {
     };
   }, [selectedItem]);
 
-  const handleImageError = (id) => {
-    setBrokenImages((prev) => ({ ...prev, [id]: true }));
-  };
+  const handleImageError = useCallback((id) => {
+    setBrokenImages((prev) => (prev[id] ? prev : { ...prev, [id]: true }));
+  }, []);
 
   return (
     <section
@@ -181,7 +195,10 @@ export default function WhyMe() {
         <Flex className="flex-wrap items-end justify-between gap-4">
           <div>
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+              <span
+                data-pill-dot="true"
+                className="h-1.5 w-1.5 rounded-full bg-red-500"
+              />
               02 · Why me
             </div>
             <h2 className="hero-display text-3xl text-white sm:text-5xl">
@@ -198,6 +215,7 @@ export default function WhyMe() {
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {WHY_ME_HIGHLIGHTS.map((stat) => (
             <div
+              data-card="true"
               key={stat.label}
               className="rounded-2xl border border-white/10 bg-[#121216]/90 p-5"
             >
@@ -253,7 +271,10 @@ export default function WhyMe() {
           <Flex className="flex-wrap items-end justify-between gap-4">
             <div>
               <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-zinc-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
+                <span
+                  data-pill-dot="true"
+                  className="h-1.5 w-1.5 rounded-full bg-red-500"
+                />
                 Gallery · Moments
               </div>
               <h3 className="hero-display text-2xl text-white sm:text-4xl">
@@ -270,6 +291,7 @@ export default function WhyMe() {
               const hasPhoto = Boolean(moment.image) && !brokenImages[moment.id];
               return (
                 <button
+                  data-card="true"
                   key={moment.id}
                   type="button"
                   onClick={() => setSelectedItem({ type: "gallery", data: moment })}
@@ -277,6 +299,7 @@ export default function WhyMe() {
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10 bg-[#0c0c10]">
                     {hasPhoto ? (
+                      /* Asset: moment.image -> public/gallery/<id>.jpg | Usage: Life moments gallery card snapshot */
                       <img
                         src={moment.image}
                         alt={moment.title}
@@ -346,9 +369,11 @@ export default function WhyMe() {
 
             <div className="bg-[#09090b] p-4 sm:p-6">
               {selectedItem.data.image && !brokenImages[selectedItem.data.id] ? (
+                /* Asset: selectedItem.data.image -> public/certificates/ or public/gallery/ | Usage: Lightbox modal full preview */
                 <img
                   src={selectedItem.data.image}
                   alt={selectedItem.data.title}
+                  onError={() => handleImageError(selectedItem.data.id)}
                   className="mx-auto max-h-[65vh] w-auto rounded-lg border border-white/10 object-contain"
                 />
               ) : (

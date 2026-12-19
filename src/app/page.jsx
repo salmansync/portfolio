@@ -6,7 +6,7 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 
 export const metadata = {
-  title: "Md. Salman Farsi · Frontend Developer",
+  title: "Salman Farsi | Developer · Engineer · Content Creator",
   description:
     "Frontend Developer (React & Next.js), Diploma CST student at Government Graphic Arts Institute, Dhaka.",
 };

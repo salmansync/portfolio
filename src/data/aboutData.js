@@ -35,12 +35,12 @@ export const ABOUT_PROFILE = {
       {
         group: 'Industrial Attachment · Creative IT Institute',
         items:
-          'Front End Development with React & Professional Web Design (Batch IAW-2601), Dhanmondi, Dhaka',
+          'Front End Development with React & Professional Web Design\n(Batch IAW-2601), Dhanmondi, Dhaka',
       },
       {
         group: 'Content Creator · Sunixzo (@sunixzo)',
         items:
-          'English hardware reviews, unboxings, thermal/battery diagnostics, and student routine vlogs',
+          'English hardware reviews, unboxings, thermal/battery,\ntechnology, diagnostics and student routine vlogs',
       },
       {
         group: 'Certifications · NSDA Level-3',
@@ -52,11 +52,11 @@ export const ABOUT_PROFILE = {
       {
         group: 'Diploma in Computer Science & Technology',
         items:
-          'Government Graphic Arts Institute, Dhaka (2022–23 Session, 2nd Shift · 6th Sem 4.00, 7th Sem 3.96)',
+          'Government Graphic Arts Institute, Dhaka\nSession: 2022–23, CGPA: 3.85',
       },
       {
         group: 'Secondary School Certificate (SSC · Science)',
-        items: 'Nandina M.H.K. Govt. Pilot High School (2022)',
+        items: 'Nandina M.H.K. Govt. Pilot High School (2022), GPA: 4.94',
       },
     ],
   },

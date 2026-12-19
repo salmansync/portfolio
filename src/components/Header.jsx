@@ -16,21 +16,17 @@ const NAV_ITEMS = [
 export default function Header() {
   const pathname = usePathname();
   const [activeId, setActiveId] = useState("home");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileOpenPath, setMobileOpenPath] = useState(null);
+  const mobileOpen = mobileOpenPath === pathname;
+
+  const currentActiveId =
+    pathname === "/about"
+      ? "about"
+      : pathname === "/why-me"
+      ? "why-me"
+      : activeId;
 
   useEffect(() => {
-    setMobileOpen(false);
-
-    if (pathname === "/about") {
-      setActiveId("about");
-      return;
-    }
-
-    if (pathname === "/why-me") {
-      setActiveId("why-me");
-      return;
-    }
-
     if (pathname !== "/") return;
 
     const sectionIds = ["home", "about", "why-me", "projects", "contact"];
@@ -61,9 +57,14 @@ export default function Header() {
   }, [pathname]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-[#09090b]/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.06] bg-[var(--bg-header)] backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" aria-label="SALMANSYNC Home" className="batman-btn shrink-0">
+        <Link
+          href="/"
+          data-logo="true"
+          aria-label="SALMANSYNC Home"
+          className="batman-btn shrink-0"
+        >
           <span className="batman-btn__label">SALMANSYNC</span>
         </Link>
 
@@ -72,10 +73,7 @@ export default function Header() {
           className="hidden items-center gap-1 md:flex lg:gap-2"
         >
           {NAV_ITEMS.map((item) => {
-            const isActive =
-              (pathname === "/about" && item.sectionId === "about") ||
-              (pathname === "/why-me" && item.sectionId === "why-me") ||
-              (pathname === "/" && activeId === item.sectionId);
+            const isActive = currentActiveId === item.sectionId;
 
             return (
               <Link
@@ -112,7 +110,9 @@ export default function Header() {
             type="button"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={() =>
+              setMobileOpenPath((prev) => (prev === pathname ? null : pathname))
+            }
             className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-zinc-200 transition hover:border-white/30 hover:text-white md:hidden"
           >
             {mobileOpen ? "✕" : "☰"}
@@ -123,14 +123,11 @@ export default function Header() {
       {mobileOpen && (
         <nav
           aria-label="Mobile Primary"
-          className="border-t border-white/[0.08] bg-[#09090b]/95 px-4 py-3 backdrop-blur-md md:hidden"
+          className="border-t border-white/[0.08] bg-[var(--bg-drawer)] px-4 py-3 backdrop-blur-md md:hidden"
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-1">
             {NAV_ITEMS.map((item) => {
-              const isActive =
-                (pathname === "/about" && item.sectionId === "about") ||
-                (pathname === "/why-me" && item.sectionId === "why-me") ||
-                (pathname === "/" && activeId === item.sectionId);
+              const isActive = currentActiveId === item.sectionId;
 
               return (
                 <Link
@@ -138,7 +135,7 @@ export default function Header() {
                   href={item.href}
                   onClick={() => {
                     setActiveId(item.sectionId);
-                    setMobileOpen(false);
+                    setMobileOpenPath(null);
                   }}
                   className={`rounded-lg px-3 py-2 text-sm font-medium transition ${
                     isActive

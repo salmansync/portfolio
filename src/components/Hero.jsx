@@ -90,6 +90,7 @@ function BotCursor({ cursor }) {
 export default function Hero() {
   const stageRef = useRef(null);
   const photoBoxRef = useRef(null);
+  const photoImgRef = useRef(null);
   const roleRef = useRef(null);
   const headingRef = useRef(null);
   const bioRef = useRef(null);
@@ -197,11 +198,19 @@ export default function Hero() {
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  // Reset image reveal whenever photo URL changes
+  // Sync ID card image state if it finished loading or failed before hydration
   useEffect(() => {
-    setImgFailed(false);
-    setImgReady(false);
-  }, [heroData?.badge?.photo]);
+    const rafId = requestAnimationFrame(() => {
+      const img = photoImgRef.current;
+      if (!img || !img.complete) return;
+      if (img.naturalWidth === 0) {
+        setImgFailed(true);
+      } else {
+        setImgReady(true);
+      }
+    });
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   // Once-per-reload multi-cursor choreography
   useEffect(() => {
@@ -453,12 +462,18 @@ export default function Hero() {
               <div className="lanyard-strap-red h-24 w-11 rounded-t-sm border-x border-red-400/50 shadow-[0_6px_18px_rgba(220,38,38,0.35)]" />
               <div className="-mt-1 h-2.5 w-8 rounded-full border border-zinc-500/40 bg-gradient-to-b from-zinc-400 to-zinc-700 shadow" />
 
-              <div className="-mt-0.5 w-[295px] rounded-2xl border border-zinc-700/90 bg-gradient-to-b from-[#1a1a1f] to-[#111115] p-4 text-[#f4f4f5] shadow-[0_28px_70px_rgba(0,0,0,0.88)] transition-colors duration-500 hover:border-zinc-400/75 sm:w-[315px]">
+              <div
+                data-id-card="true"
+                className="-mt-0.5 w-[295px] rounded-2xl border border-zinc-700/90 bg-gradient-to-b from-[#1a1a1f] to-[#111115] p-4 text-[#f4f4f5] shadow-[0_28px_70px_rgba(0,0,0,0.88)] transition-colors duration-500 hover:border-zinc-400/75 sm:w-[315px]"
+              >
                 <div className="mx-auto mb-3 h-2 w-12 rounded-full border border-zinc-700 bg-zinc-950" />
 
                 <Flex className="mb-3 items-center justify-between font-mono text-[11px] tracking-widest text-zinc-400">
                   <span className="inline-flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-red-500" />
+                    <span
+                      data-pill-dot="true"
+                      className="h-2 w-2 rounded-full bg-red-500"
+                    />
                     {heroData.badge.brand}
                   </span>
                   <span>{heroData.badge.year}</span>
@@ -469,7 +484,9 @@ export default function Hero() {
                   className="relative aspect-[4/4.2] w-full overflow-hidden rounded-xl border border-zinc-700/80 bg-[#09090b]"
                 >
                   {!imgFailed ? (
+                    /* Asset: heroData.badge.photo -> public/images/profile.jpg | Usage: Hanging ID card portrait (falls back to initials if missing) */
                     <img
+                      ref={photoImgRef}
                       src={heroData.badge.photo}
                       alt={heroData.badge.name}
                       onLoad={() => setImgReady(true)}
@@ -541,7 +558,10 @@ export default function Hero() {
                 showRole ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
               }`}
             >
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+              <span
+                data-live-dot="true"
+                className="h-2 w-2 rounded-full bg-emerald-400"
+              />
               {heroData.rolePill}
             </div>
 
@@ -579,7 +599,7 @@ export default function Hero() {
                     width="598"
                     height="82"
                     rx="12"
-                    stroke="#ffffff"
+                    stroke="var(--svg-bio-stroke)"
                     strokeWidth="1.6"
                     strokeDasharray="1400"
                     strokeDashoffset={bioBoxStage === "drawing" ? undefined : 1400}
@@ -600,11 +620,15 @@ export default function Hero() {
 
             <Flex className="mt-5 min-h-[2.25rem] flex-wrap items-center gap-3">
               <span
+                data-location-pill="true"
                 className={`inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 text-xs text-zinc-200 transition-all duration-500 ease-out ${
                   showLocation ? "scale-100 opacity-100" : "scale-95 opacity-0"
                 }`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
+                <span
+                  data-pill-dot="true"
+                  className="h-1.5 w-1.5 rounded-full bg-red-400"
+                />
                 {heroData.location}
               </span>
 
@@ -647,7 +671,7 @@ export default function Hero() {
                           width="137"
                           height="41"
                           rx="11"
-                          stroke="#ef4444"
+                          stroke="var(--svg-accent)"
                           strokeWidth="1.6"
                           strokeDasharray="340"
                           strokeDashoffset={isDrawing ? undefined : 340}
