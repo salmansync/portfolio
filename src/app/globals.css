@@ -1,0 +1,717 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), sans-serif;
+  --font-display: var(--font-display), var(--font-sans), sans-serif;
+}
+
+:root,
+html[data-theme="dark"] {
+  --bg-canvas: #09090b;
+  --bg-surface: #121216;
+  --bg-header: rgba(9, 9, 11, 0.8);
+  --bg-drawer: rgba(9, 9, 11, 0.95);
+  --text-primary: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(255, 255, 255, 0.22);
+  --surface-hover: rgba(255, 255, 255, 0.04);
+  --surface-active: rgba(255, 255, 255, 0.08);
+  --grid-line: rgba(255, 255, 255, 0.055);
+  --accent: #ef4444;
+  --accent-strong: #dc2626;
+  --accent-glow: rgba(239, 68, 68, 0.25);
+  --accent-soft: rgba(239, 68, 68, 0.14);
+  --accent-border: rgba(239, 68, 68, 0.65);
+  --svg-accent: #ef4444;
+  --svg-bio-stroke: #ffffff;
+  --bat-fill: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+  --bat-label: #09090b;
+  --bat-glow: rgba(244, 244, 245, 0.28);
+  --bat-hover-glow: rgba(239, 68, 68, 0.35);
+  --cv-bg: linear-gradient(180deg, rgba(24, 24, 27, 0.92) 0%, rgba(14, 14, 17, 0.96) 100%);
+  --cv-border: rgba(255, 255, 255, 0.16);
+}
+
+html[data-theme="light"],
+html.light {
+  /* Grey main canvas + dark nav/cards + white/black accents */
+  --bg-canvas: #1f2226;
+  --bg-surface: #121216;
+  --bg-header: #09090b;
+  --bg-drawer: #09090b;
+  --text-primary: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(255, 255, 255, 0.45);
+  --surface-hover: rgba(255, 255, 255, 0.05);
+  --surface-active: rgba(255, 255, 255, 0.12);
+  --grid-line: rgba(243, 244, 246, 0.07);
+  --accent: #ffffff;
+  --accent-strong: #e4e4e7;
+  --accent-glow: rgba(255, 255, 255, 0.32);
+  --accent-soft: rgba(255, 255, 255, 0.14);
+  --accent-border: rgba(255, 255, 255, 0.65);
+  --svg-accent: #ffffff;
+  --svg-bio-stroke: #f6f4ec;
+  --bat-fill: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+  --bat-label: #09090b;
+  --bat-glow: rgba(255, 255, 255, 0.35);
+  --bat-hover-glow: rgba(255, 255, 255, 0.6);
+  --cv-bg: linear-gradient(180deg, #18181b 0%, #09090b 100%);
+  --cv-border: rgba(255, 255, 255, 0.22);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.lanyard-strap-red {
+  background-color: #dc2626;
+  background-image: repeating-linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.22) 0px,
+      rgba(255, 255, 255, 0.22) 2px,
+      rgba(127, 29, 29, 0.45) 2px,
+      rgba(127, 29, 29, 0.45) 8px);
+}
+
+/* Restore ID card strap in light mode with white glow instead of red */
+html.light .lanyard-strap-red {
+  background-color: #27272a;
+  background-image: repeating-linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.24) 0px,
+      rgba(255, 255, 255, 0.24) 2px,
+      rgba(9, 9, 11, 0.55) 2px,
+      rgba(9, 9, 11, 0.55) 8px);
+  box-shadow:
+    0 0 18px rgba(255, 255, 255, 0.55),
+    0 0 36px rgba(255, 255, 255, 0.22) !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
+
+.hero-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+@keyframes drawDash {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.4;
+  }
+
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+  }
+}
+
+.animate-draw-dash {
+  animation: drawDash 0.45s ease-out forwards;
+}
+
+@keyframes dashDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-dash-draw {
+  animation: dashDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bioBoxDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-bio-box-draw {
+  animation: bioBoxDraw 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes btnBoxDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-btn-box-draw {
+  animation: btnBoxDraw 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: translateY(260%);
+    opacity: 0;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.05s ease-in-out forwards;
+}
+
+.batman-btn {
+  --accent-glow: var(--bat-glow);
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 156px;
+  height: 48px;
+  margin: 0;
+  padding: 0 12px;
+  z-index: 10;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 240ms ease;
+}
+
+.batman-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bat-fill);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='868' width='2500' viewBox='0 0 726 252.17'%3E%3Cpath d='M483.92 0S481.38 24.71 466 40.11c-11.74 11.74-24.09 12.66-40.26 15.07-9.42 1.41-29.7 3.77-34.81-.79-2.37-2.11-3-21-3.22-27.62-.21-6.92-1.36-16.52-2.82-18-.75 3.06-2.49 11.53-3.09 13.61S378.49 34.3 378 36a85.13 85.13 0 0 0-30.09 0c-.46-1.67-3.17-11.48-3.77-13.56s-2.34-10.55-3.09-13.61c-1.45 1.45-2.61 11.05-2.82 18-.21 6.67-.84 25.51-3.22 27.62-5.11 4.56-25.38 2.2-34.8.79-16.16-2.47-28.51-3.39-40.21-15.13C244.57 24.71 242 0 242 0H0s69.52 22.74 97.52 68.59c16.56 27.11 14.14 58.49 9.92 74.73C170 140 221.46 140 273 158.57c69.23 24.93 83.2 76.19 90 93.6 6.77-17.41 20.75-68.67 90-93.6 51.54-18.56 103-18.59 165.56-15.25-4.21-16.24-6.63-47.62 9.93-74.73C656.43 22.74 726 0 726 0z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='868' width='2500' viewBox='0 0 726 252.17'%3E%3Cpath d='M483.92 0S481.38 24.71 466 40.11c-11.74 11.74-24.09 12.66-40.26 15.07-9.42 1.41-29.7 3.77-34.81-.79-2.37-2.11-3-21-3.22-27.62-.21-6.92-1.36-16.52-2.82-18-.75 3.06-2.49 11.53-3.09 13.61S378.49 34.3 378 36a85.13 85.13 0 0 0-30.09 0c-.46-1.67-3.17-11.48-3.77-13.56s-2.34-10.55-3.09-13.61c-1.45 1.45-2.61 11.05-2.82 18-.21 6.67-.84 25.51-3.22 27.62-5.11 4.56-25.38 2.2-34.8.79-16.16-2.47-28.51-3.39-40.21-15.13C244.57 24.71 242 0 242 0H0s69.52 22.74 97.52 68.59c16.56 27.11 14.14 58.49 9.92 74.73C170 140 221.46 140 273 158.57c69.23 24.93 83.2 76.19 90 93.6 6.77-17.41 20.75-68.67 90-93.6 51.54-18.56 103-18.59 165.56-15.25-4.21-16.24-6.63-47.62 9.93-74.73C656.43 22.74 726 0 726 0z'/%3E%3C/svg%3E") no-repeat 50% 50%;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  filter: drop-shadow(0 0 10px var(--accent-glow));
+  transition: filter 240ms ease;
+  z-index: 0;
+}
+
+.batman-btn:hover,
+.batman-btn.touch-active {
+  --accent-glow: var(--bat-hover-glow);
+  transform: translateY(-1px);
+}
+
+.batman-btn__label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display), var(--font-sans), monospace;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bat-label);
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  transform: translateY(-1px);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cv-btn-theme,
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--cv-border);
+  background: var(--cv-bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans), monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.cv-btn-theme:hover,
+.theme-toggle-btn:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  box-shadow: 0 0 16px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.cv-btn-theme__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+@keyframes projectsMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.projects-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.25rem;
+  padding-inline: 1rem;
+  will-change: transform;
+  animation: projectsMarquee 36s linear infinite;
+}
+
+@media (min-width: 640px) {
+  .projects-marquee-track {
+    padding-inline: 2rem;
+  }
+}
+
+.projects-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Light mode: grey main canvas + dark nav/cards + white/black accents */
+html.light main,
+html.light section {
+  background-color: #1f2226 !important;
+  color: #f4f4f5;
+}
+
+html.light header,
+html.light header nav[aria-label="Mobile Primary"] {
+  background-color: #09090b !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Logo & brand mark white in light mode */
+html.light header a[href="#top"],
+html.light header [data-logo],
+html.light header .logo,
+html.light header .brand-logo,
+html.light header svg,
+html.light header svg path,
+html.light header svg rect,
+html.light header svg polygon {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* Bat logo silhouette white with black text in light mode */
+html.light .batman-btn::before {
+  background: #ffffff !important;
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.55)) !important;
+}
+
+html.light .batman-btn,
+html.light .batman-btn__label {
+  color: #09090b !important;
+}
+
+html.light .bg-\[\#121216\],
+html.light .bg-\[\#141418\],
+html.light .bg-\[\#0e0e12\],
+html.light .bg-\[\#0c0c10\],
+html.light .bg-\[\#101015\],
+html.light .bg-\[\#111116\] {
+  background-color: #121216 !important;
+}
+
+html.light .border-zinc-700\/90,
+html.light .border-zinc-700\/80,
+html.light .border-white\/10,
+html.light .border-white\/12,
+html.light .border-white\/15,
+html.light .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html.light .hover\:border-zinc-400\/75:hover,
+html.light .hover\:border-white\/25:hover {
+  border-color: #ffffff !important;
+}
+
+html.light svg rect[stroke="#ef4444"],
+html.light svg rect[stroke="#dc2626"],
+html.light svg rect[stroke="var(--svg-accent)"] {
+  stroke: #ffffff !important;
+}
+
+html.light svg rect[stroke="#ffffff"],
+html.light svg rect[stroke="var(--svg-bio-stroke)"] {
+  stroke: #f6f4ec !important;
+}
+
+html.light .bg-red-500,
+html.light .bg-red-500\/15,
+html.light .bg-red-500\/10 {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+html.light .text-red-300,
+html.light .text-red-400,
+html.light .text-red-500 {
+  color: #f4f4f5 !important;
+}
+
+html.light .border-red-500,
+html.light .border-red-500\/40,
+html.light .border-red-500\/45,
+html.light .border-red-500\/50,
+html.light .border-red-500\/60,
+html.light .border-red-500\/75,
+html.light .border-red-500\/80 {
+  border-color: #ffffff !important;
+}
+
+/* Anything inside white pills/circles/badges -> black ink & black SVG icons */
+html.light .bg-white,
+html.light .bg-zinc-100,
+html.light .bg-zinc-200 {
+  color: #09090b !important;
+  border: 1.5px solid #ffffff !important;
+}
+
+html.light .bg-white *,
+html.light .bg-zinc-100 *,
+html.light .bg-zinc-200 *,
+html.light .rounded-full.bg-white,
+html.light .rounded-full.bg-white *,
+html.light [data-avatar],
+html.light [data-avatar] * {
+  color: #09090b !important;
+  fill: #09090b !important;
+  stroke: #09090b !important;
+}
+
+/* Checkmark / status circles in light mode: keep white surface, black checkmark */
+html.light .rounded-full.bg-white svg,
+html.light .rounded-full.bg-white svg path,
+html.light .rounded-full.bg-white svg polyline {
+  stroke: #09090b !important;
+  fill: none !important;
+}
+
+/* Live green badges/dots in archive & project cards (highest specificity in light mode) */
+html.light [class*="live"],
+html.light [data-live="true"],
+html.light .bg-emerald-500,
+html.light .bg-emerald-500\/15,
+html.light .bg-emerald-500\/20,
+html.light .bg-green-500,
+html.light .bg-green-500\/15,
+html.light .bg-green-500\/20 {
+  background-color: rgba(34, 197, 94, 0.16) !important;
+  border-color: rgba(34, 197, 94, 0.65) !important;
+  color: #22c55e !important;
+}
+
+html.light [class*="live"] *,
+html.light [data-live="true"] * {
+  color: #22c55e !important;
+}
+
+html.light [class*="live"] .rounded-full,
+html.light [class*="live"] span.w-1\.5,
+html.light [class*="live"] span.w-2,
+html.light [class*="live"] span.h-1\.5,
+html.light [class*="live"] span.h-2,
+html.light [data-live="true"] .rounded-full,
+html.light .bg-emerald-500.rounded-full,
+html.light .bg-green-500.rounded-full {
+  background-color: #22c55e !important;
+  border-color: #22c55e !important;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.75) !important;
+}
+
+html.light .text-emerald-400,
+html.light .text-emerald-500,
+html.light .text-green-400,
+html.light .text-green-500 {
+  color: #22c55e !important;
+}
+
+/* Dhaka, BD & hero pill chips: forced black text on white pill */
+html.light [data-location-pill],
+html.light .location-pill,
+html.light .bg-white:has(> span),
+html.light span.bg-white,
+html.light a.bg-white {
+  background-color: #ffffff !important;
+  color: #09090b !important;
+  border-color: #ffffff !important;
+}
+
+html.light [data-location-pill] *,
+html.light .location-pill *,
+html.light span.bg-white *,
+html.light a.bg-white * {
+  color: #09090b !important;
+  fill: #09090b !important;
+}
+
+/* Section pill dots across all sections in light mode */
+html.light section span.rounded-full,
+html.light section .rounded-full.w-1\.5,
+html.light section .rounded-full.w-2,
+html.light section .rounded-full.h-1\.5,
+html.light section .rounded-full.h-2,
+html.light [class*="dot"] {
+  background-color: #ffffff !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Dissolve effect card: white border, hover & dashed circle in light mode */
+html.light [data-dissolve],
+html.light .dissolve-card,
+html.light .dissolve-card:hover,
+html.light [class*="dissolve"] {
+  border-color: rgba(255, 255, 255, 0.72) !important;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.18) !important;
+}
+
+html.light [data-dissolve] [class*="dashed"],
+html.light .dissolve-card [class*="dashed"],
+html.light [class*="dissolve"] svg circle,
+html.light [class*="dissolve"] .border-dashed {
+  border-color: rgba(255, 255, 255, 0.75) !important;
+  stroke: rgba(255, 255, 255, 0.75) !important;
+}
+
+/* Contact section light mode — black BUILD corners, black mouse cursor & cream paper card */
+html.light #contact svg path,
+html.light #contact svg rect,
+html.light #contact svg polygon,
+html.light #contact svg circle {
+  stroke: #ffffff !important;
+}
+
+/* BUILD mouse cursor: black fill with crisp white outline */
+html.light #contact [data-build-cursor],
+html.light #contact .build-cursor,
+html.light #contact svg[class*="cursor"],
+html.light #contact svg[class*="cursor"] path,
+html.light #contact svg[class*="cursor"] polygon {
+  fill: #09090b !important;
+  stroke: #ffffff !important;
+  stroke-width: 1.5px !important;
+}
+
+html.light #contact [class*="build"],
+html.light #contact .border-red-500,
+html.light #contact .border-red-500\/40,
+html.light #contact .border-red-500\/45,
+html.light #contact .border-red-500\/50,
+html.light #contact .border-red-500\/60,
+html.light #contact .border-red-500\/80,
+html.light #contact .hover\:border-red-500:hover {
+  border-color: #09090b !important;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.22) !important;
+}
+
+/* BUILD corner square handles in black */
+html.light #contact [data-build-corner],
+html.light #contact .build-corner,
+html.light #contact span.absolute.w-2,
+html.light #contact span.absolute.w-2\.5,
+html.light #contact span.absolute.w-3,
+html.light #contact div.absolute.w-2,
+html.light #contact div.absolute.w-2\.5,
+html.light #contact div.absolute.w-3 {
+  background-color: #09090b !important;
+  border-color: #09090b !important;
+}
+
+/* "S" avatar / icon badges inside contact pills -> black instead of white */
+html.light #contact .rounded-full.w-6,
+html.light #contact .rounded-full.w-7,
+html.light #contact .rounded-full.w-8,
+html.light #contact .rounded-full.h-6,
+html.light #contact .rounded-full.h-7,
+html.light #contact .rounded-full.h-8,
+html.light #contact [data-avatar] {
+  background-color: #09090b !important;
+  color: #ffffff !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* Email me button: icon is always black inside the circle/hover circle */
+html.light #contact a[href^="mailto:"] {
+  background-color: #18181b !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: none !important;
+}
+
+html.light #contact a[href^="mailto:"]:hover .rounded-full,
+html.light #contact a[href^="mailto:"]:hover [class*="circle"],
+html.light #contact a[href^="mailto:"]:hover span:has(svg) {
+  background-color: #ffffff !important;
+  border-color: #ffffff !important;
+}
+
+html.light #contact a[href^="mailto:"] svg,
+html.light #contact a[href^="mailto:"] svg path,
+html.light #contact a[href^="mailto:"] svg polyline,
+html.light #contact a[href^="mailto:"]:hover svg,
+html.light #contact a[href^="mailto:"]:hover svg path,
+html.light #contact a[href^="mailto:"]:hover svg polyline {
+  color: #09090b !important;
+  fill: none !important;
+  stroke: #09090b !important;
+}
+
+html.light #contact .rounded-full.bg-\[\#121216\],
+html.light #contact .rounded-full.bg-\[\#141418\] {
+  background-color: #18181b !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: none !important;
+}
+
+html.light #contact form,
+html.light #contact .from-\[\#1a1a1f\].to-\[\#111115\] {
+  background: #f6f4ec !important;
+  color: #111317 !important;
+  border: 2px solid #111317 !important;
+  box-shadow: 4px 4px 0 #111317 !important;
+}
+
+html.light #contact form>div:first-child {
+  background-color: #ece8dc !important;
+  border-bottom: 1.5px solid #111317 !important;
+  color: #525866 !important;
+}
+
+html.light #contact form input,
+html.light #contact form textarea,
+html.light #contact form label,
+html.light #contact form p,
+html.light #contact form span {
+  color: #111317 !important;
+}
+
+html.light #contact form input::placeholder,
+html.light #contact form textarea::placeholder {
+  color: #6b7280 !important;
+}
+
+html.light #contact form a,
+html.light #contact form .text-blue-400,
+html.light #contact form .text-sky-400,
+html.light #contact form .text-red-400 {
+  color: #18181b !important;
+}
+
+html.light #contact form button[type="submit"] {
+  background-color: #111317 !important;
+  color: #ffffff !important;
+  border: 2px solid #111317 !important;
+  box-shadow: 3px 3px 0 #ffffff !important;
+}
+
+html.light #contact form button[type="submit"] span,
+html.light #contact form button[type="submit"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+/* Light mode: ID card keeps dark surface feel with white glow & crisp ink */
+html.light [data-id-card],
+html.light .id-card,
+html.light .lanyard-card,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] {
+  background: linear-gradient(180deg, #18181b 0%, #111115 100%) !important;
+  color: #f4f4f5 !important;
+}
+
+html.light [data-id-card] .drop-shadow,
+html.light .id-card .drop-shadow,
+html.light .lanyard-card .drop-shadow {
+  filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.35)) !important;
+}
+
+html.light [data-id-card] h1,
+html.light [data-id-card] h2,
+html.light [data-id-card] h3,
+html.light [data-id-card] strong,
+html.light .id-card h1,
+html.light .id-card h2,
+html.light .id-card h3,
+html.light .id-card strong,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] h1,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] h2,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] h3,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] strong {
+  color: #f4f4f5 !important;
+}
+
+html.light [data-id-card] p,
+html.light [data-id-card] span,
+html.light [data-id-card] small,
+html.light .id-card p,
+html.light .id-card span,
+html.light .id-card small,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] p,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] span,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] small {
+  color: #a1a1aa !important;
+}
+
+html.light [data-id-card] svg,
+html.light .id-card svg,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] svg {
+  color: #ffffff !important;
+}
+
+html.light [data-id-card] [data-barcode],
+html.light .id-card .barcode,
+html.light .from-\[\#1a1a1f\].to-\[\#111115\] [data-barcode] {
+  background-color: #f4f4f5 !important;
+  color: #f4f4f5 !important;
+}
+
+/* Keep buttons on the dark-mode palette in light mode */
+html.light button,
+html.light a[role="button"],
+html.light .btn {
+  color: #f4f4f5;
+}
+
+html.light #contact form button[type="submit"],
+html.light #contact form button[type="submit"] span,
+html.light #contact form button[type="submit"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
