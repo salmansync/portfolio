@@ -85,33 +85,33 @@ export const CERTIFICATES = [
   },
 
   // --- Pending / Loading Program Certificates ---
-  {
-    id: 'ph-b14-loading',
-    category: 'programs',
-    status: 'loading',
-    loadingText: 'Certificate loading...',
-    badge: 'Batch 14 · Pending',
-    title: 'Programming Hero · B14',
-    subtitle: 'AI Driven Full Stack Web Engineer · Certificate slot',
-    issuer: 'Programming Hero',
-    date: 'In Progress',
-    image: '',
-    accent: 'amber',
-  },
-  {
-    id: 'creative-it-iaw-loading',
-    category: 'programs',
-    status: 'loading',
-    loadingText: 'Certificate loading...',
-    badge: 'IAW-2601 · Pending',
-    title: 'Creative IT Industrial Attachment',
-    subtitle:
-      'Front End Development with React & Web Design · Certificate slot',
-    issuer: 'Creative IT Institute, Dhanmondi',
-    date: 'Wrapping Dec 2026',
-    image: '',
-    accent: 'amber',
-  },
+  // {
+  //   id: 'ph-b14-loading',
+  //   category: 'programs',
+  //   status: 'loading',
+  //   loadingText: 'Certificate loading...',
+  //   badge: 'Batch 14 · Pending',
+  //   title: 'Programming Hero · B14',
+  //   subtitle: 'AI Driven Full Stack Web Engineer · Certificate slot',
+  //   issuer: 'Programming Hero',
+  //   date: 'In Progress',
+  //   image: '',
+  //   accent: 'amber',
+  // },
+  // {
+  //   id: 'creative-it-iaw-loading',
+  //   category: 'programs',
+  //   status: 'loading',
+  //   loadingText: 'Certificate loading...',
+  //   badge: 'IAW-2601 · Pending',
+  //   title: 'Creative IT Industrial Attachment',
+  //   subtitle:
+  //     'Front End Development with React & Web Design · Certificate slot',
+  //   issuer: 'Creative IT Institute, Dhanmondi',
+  //   date: 'Wrapping Dec 2026',
+  //   image: '',
+  //   accent: 'amber',
+  // },
 
   // --- Competition Certificates ---
   {
